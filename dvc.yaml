@@ -13,5 +13,15 @@ stages:
     - src/data/data_preparation.py
     - params.yaml
     outs:
-    - data/intrim/test.csv
-    - data/intrim/train.csv
+    - data/interim/test.csv
+    - data/interim/train.csv
+  data_preprocessing:
+    cmd: python src/features/data_preprocessing.py
+    deps:
+    - data/interim/test.csv
+    - data/interim/train.csv
+    - src/features/data_preprocessing.py
+    outs:
+    - data/processed/test_trans.csv
+    - data/processed/train_trans.csv
+    - models/preprocessor.joblib

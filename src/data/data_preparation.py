@@ -57,7 +57,7 @@ if __name__ == '__main__':  # Fixed __main__ string guard
     
     # Data paths
     data_path = root_path / "data" / "cleaned" / "swiggy_cleaned.csv"
-    save_data_dir = root_path / "data" / "intrim" # Typo in 'interim' left as per your folder structure preference
+    save_data_dir = root_path / "data" / "interim" # Typo in 'interim' left as per your folder structure preference
     save_data_dir.mkdir(exist_ok=True, parents=True)
     
     # Train and test save paths
