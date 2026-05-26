@@ -16,3 +16,27 @@ stages:
       hash: md5
       md5: 4918716e52fc57babdcd400dfb3c3f29
       size: 4508527
+  data_preparation:
+    cmd: python src/data/data_preparation.py
+    deps:
+    - path: data/cleaned/swiggy_cleaned.csv
+      hash: md5
+      md5: 4918716e52fc57babdcd400dfb3c3f29
+      size: 4508527
+    - path: params.yaml
+      hash: md5
+      md5: 6799f1d7674c21a7e7fa99e970878d1b
+      size: 56
+    - path: src/data/data_preparation.py
+      hash: md5
+      md5: 3c48f56b108c345e00d966f99ccc794a
+      size: 3155
+    outs:
+    - path: data/intrim/test.csv
+      hash: md5
+      md5: 967d800d396997ee362537db46b8a7d6
+      size: 1126242
+    - path: data/intrim/train.csv
+      hash: md5
+      md5: 8004ace40a5fa6bf3e02d455b0a8e007
+      size: 3379327

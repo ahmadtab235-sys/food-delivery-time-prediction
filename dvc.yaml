@@ -6,3 +6,12 @@ stages:
     - src/data/data_cleaning.py
     outs:
     - data/cleaned/swiggy_cleaned.csv
+  data_preparation:
+    cmd: python src/data/data_preparation.py
+    deps:
+    - data/cleaned/swiggy_cleaned.csv
+    - src/data/data_preparation.py
+    - params.yaml
+    outs:
+    - data/intrim/test.csv
+    - data/intrim/train.csv
