@@ -25,3 +25,13 @@ stages:
     - data/processed/test_trans.csv
     - data/processed/train_trans.csv
     - models/preprocessor.joblib
+  train:
+    cmd: python src/models/train.py
+    deps:
+    - data/processed/train_trans.csv
+    - params.yaml
+    - src/models/train.py
+    outs:
+    - models/lgbm_regressor.joblib
+    - models/model.joblib
+    - models/power_transformer.joblib

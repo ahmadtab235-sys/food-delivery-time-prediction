@@ -1,1 +1,4 @@
 /preprocessor.joblib
+/model.joblib
+/lgbm_regressor.joblib
+/power_transformer.joblib

@@ -25,8 +25,8 @@ stages:
       size: 4508527
     - path: params.yaml
       hash: md5
-      md5: 6799f1d7674c21a7e7fa99e970878d1b
-      size: 56
+      md5: 603baa934623ce40fdc1888a69a9a760
+      size: 316
     - path: src/data/data_preparation.py
       hash: md5
       md5: 033cf45f5aa79dc50e056a4164579335
@@ -68,3 +68,31 @@ stages:
       hash: md5
       md5: cedc4422b8431023153353f7ed3442aa
       size: 7259
+  train:
+    cmd: python src/models/train.py
+    deps:
+    - path: data/processed/train_trans.csv
+      hash: md5
+      md5: a769903b3b5f9b9b30cac16e9bf4d27b
+      size: 4070757
+    - path: params.yaml
+      hash: md5
+      md5: 603baa934623ce40fdc1888a69a9a760
+      size: 316
+    - path: src/models/train.py
+      hash: md5
+      md5: c2adbbd076b196dba501f182ff5f4aeb
+      size: 4597
+    outs:
+    - path: models/lgbm_regressor.joblib
+      hash: md5
+      md5: 85ba2962673ad89d2a18ad76ce875efc
+      size: 92232
+    - path: models/model.joblib
+      hash: md5
+      md5: b07666070d8ac11e5aff9bca670a4611
+      size: 96104
+    - path: models/power_transformer.joblib
+      hash: md5
+      md5: 6959cac35bbed831aebcf9945d85f7b4
+      size: 805
