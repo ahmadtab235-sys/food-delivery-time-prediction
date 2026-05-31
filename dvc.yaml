@@ -35,3 +35,19 @@ stages:
     - models/lgbm_regressor.joblib
     - models/model.joblib
     - models/power_transformer.joblib
+  evaluation:
+    cmd: python src/models/evaluation.py
+    deps:
+    - data/processed/test_trans.csv
+    - data/processed/train_trans.csv
+    - models/model.joblib
+    - src/models/evaluation.py
+    outs:
+    - run_information.json
+
+  register_model:
+  cmd: python src/models/register_model.py
+  deps:
+  - src/model/register_model.py
+  - run_information.json
+  
